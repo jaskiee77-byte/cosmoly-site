@@ -1,350 +1,334 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
+<!DOCTYPE html>
+<html lang="ru">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2575.3">
-  <style type="text/css">
-    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
-    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmoly NFT Hub</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        :root {
+            --bg-color: #0b0816;
+            --card-bg: #140f2b;
+            --text-color: #ffffff;
+            --accent-color: #0088cc;
+            --gradient-accent: linear-gradient(135deg, #0088cc, #8a2be2);
+            --hint-color: #7d7899;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            -webkit-user-select: none;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 24px;
+            margin: 0 0 5px 0;
+            background: linear-gradient(45deg, #00ffff, #8a2be2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+
+        /* Навигация (3 вкладки) */
+        .tabs {
+            display: flex;
+            width: 100%;
+            max-width: 450px;
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 4px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(138, 43, 226, 0.2);
+            gap: 2px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            background: none;
+            border: none;
+            color: var(--hint-color);
+            padding: 10px 4px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            border-radius: 10px;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            background: var(--gradient-accent);
+            color: white;
+        }
+
+        /* Контейнеры секций */
+        .content-section {
+            display: none;
+            width: 100%;
+            max-width: 450px;
+        }
+
+        .content-section.active-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .content-section.active-block {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        /* Карточки NFT */
+        .nft-card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(138, 43, 226, 0.15);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: transform 0.1s;
+        }
+
+        .nft-card:active {
+            transform: scale(0.98);
+        }
+
+        .nft-image-placeholder {
+            width: 100%;
+            aspect-ratio: 1;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #2c1b4d, #0088cc);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            margin-bottom: 10px;
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.5);
+        }
+
+        .nft-title {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .nft-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        .price-value {
+            color: #00ffcc;
+            font-weight: 800;
+            font-size: 14px;
+        }
+
+        .select-btn {
+            background: var(--gradient-accent);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 6px 12px;
+            font-size: 11px;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .nft-card.selected {
+            border-color: #00ffcc;
+            background-color: #191436;
+        }
+
+        /* Форма добавления лота (Продажа) */
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-size: 12px;
+            color: var(--hint-color);
+            margin-bottom: 6px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input {
+            background-color: var(--card-bg);
+            border: 1px solid rgba(138, 43, 226, 0.3);
+            border-radius: 10px;
+            padding: 12px;
+            color: white;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus {
+            border-color: #00ffcc;
+        }
+    </style>
 </head>
 <body>
-<p class="p1">&lt;!DOCTYPE html&gt;</p>
-<p class="p1">&lt;html lang="ru"&gt;</p>
-<p class="p1">&lt;head&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;Cosmoly NFT Hub&lt;/title&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://telegram.org/js/telegram-web-app.js"&gt;&lt;/script&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>:root {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>--bg-color: #0b0816;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>--card-bg: #140f2b;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>--text-color: #ffffff;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>--accent-color: #0088cc;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>--gradient-accent: linear-gradient(135deg, #0088cc, #8a2be2);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>--hint-color: #7d7899;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>body {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>background-color: var(--bg-color);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>color: var(--text-color);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>margin: 0;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>padding: 15px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>flex-direction: column;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>align-items: center;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>-webkit-user-select: none;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>.header {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>text-align: center;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 15px;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>h1 {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>font-size: 24px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>margin: 0 0 5px 0;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>background: linear-gradient(45deg, #00ffff, #8a2be2);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>-webkit-background-clip: text;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>-webkit-text-fill-color: transparent;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>font-weight: 800;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>/* Навигация (3 вкладки) */</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.tabs {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>width: 100%;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>max-width: 450px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>background-color: var(--card-bg);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 12px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>padding: 4px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 20px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>border: 1px solid rgba(138, 43, 226, 0.2);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>gap: 2px;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>.tab-btn {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>flex: 1;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>background: none;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>border: none;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>color: var(--hint-color);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>padding: 10px 4px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>font-size: 13px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>font-weight: 700;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>cursor: pointer;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 10px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>transition: all 0.2s;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>.tab-btn.active {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>background: var(--gradient-accent);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>color: white;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>/* Контейнеры секций */</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.content-section {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>display: none;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>width: 100%;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>max-width: 450px;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>.content-section.active-grid {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>display: grid;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>grid-template-columns: repeat(2, 1fr);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>gap: 12px;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>.content-section.active-block {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>flex-direction: column;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>gap: 15px;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>/* Карточки NFT */</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.nft-card {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>background-color: var(--card-bg);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 16px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>padding: 12px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>flex-direction: column;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>border: 1px solid rgba(138, 43, 226, 0.15);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 4px 15px rgba(0,0,0,0.3);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>transition: transform 0.1s;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>.nft-card:active {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>transform: scale(0.98);</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>.nft-image-placeholder {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>width: 100%;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>aspect-ratio: 1;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 10px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>background: linear-gradient(135deg, #2c1b4d, #0088cc);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>align-items: center;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>justify-content: center;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>font-size: 40px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 10px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: inset 0 0 15px rgba(0,0,0,0.5);</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>.nft-title {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>font-size: 14px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>font-weight: 700;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 4px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>white-space: nowrap;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>overflow: hidden;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>text-overflow: ellipsis;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>.nft-footer {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>justify-content: space-between;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>align-items: center;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>margin-top: auto;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>.price-value {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>color: #00ffcc;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>font-weight: 800;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>font-size: 14px;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>.select-btn {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>background: var(--gradient-accent);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>color: white;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>border: none;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 10px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>padding: 6px 12px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>font-size: 11px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>cursor: pointer;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>font-weight: 700;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>.nft-card.selected {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>border-color: #00ffcc;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>background-color: #191436;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>/* Форма добавления лота (Продажа) */</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.form-group {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>flex-direction: column;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>.form-group label {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>font-size: 12px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>color: var(--hint-color);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 6px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>font-weight: 600;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>text-transform: uppercase;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>letter-spacing: 0.5px;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>.form-group input {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>background-color: var(--card-bg);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>border: 1px solid rgba(138, 43, 226, 0.3);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 10px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>padding: 12px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>color: white;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>font-size: 15px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>outline: none;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>transition: border-color 0.2s;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>.form-group input:focus {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>border-color: #00ffcc;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
-<p class="p1">&lt;/head&gt;</p>
-<p class="p1">&lt;body&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="header"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;h1&gt;Cosmoly NFT Hub&lt;/h1&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="tabs"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;button class="tab-btn active" onclick="switchTab('market')"&gt;Маркетплейс&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;button class="tab-btn" onclick="switchTab('gifts')"&gt;Мои подарки&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;button class="tab-btn" onclick="switchTab('sell')"&gt;Продать NFT&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="market-section" class="content-section active-grid"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="nft-card" id="market1"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="nft-image-placeholder"&gt;🌌&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="nft-title"&gt;Cosmos Orbit #67&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="nft-footer"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;span class="price-value"&gt;15 TON&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;button class="select-btn" onclick="selectMarketItem('Cosmos Orbit #67', '15 TON', 'market1')"&gt;Выбрать&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="nft-card" id="market2"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="nft-image-placeholder"&gt;💎&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="nft-title"&gt;Cyber Diamond&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="nft-footer"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;span class="price-value"&gt;45 TON&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;button class="select-btn" onclick="selectMarketItem('Cyber Diamond', '45 TON', 'market2')"&gt;Выбрать&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="gifts-section" class="content-section"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="nft-card" id="gift1"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="nft-image-placeholder"&gt;🎁&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="nft-title"&gt;Загруженный NFT #67&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="nft-footer"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;span style="font-size: 11px; color: #00ffcc; font-weight: 600;"&gt;@GiftsToCosmoly&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;button class="select-btn" onclick="actionGift('Загруженный NFT #67', 'gift1')"&gt;Запрос&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="sell-section" class="content-section active-block" style="display: none;"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="form-group"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;label&gt;Название твоего NFT:&lt;/label&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;input type="text" id="sell-name" placeholder="Например: Cosmos Rocket #12" oninput="validateSellForm()"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="form-group"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;label&gt;Цена продажи (в TON):&lt;/label&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;input type="number" id="sell-price" placeholder="Например: 20" oninput="validateSellForm()"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>// Инициализация Telegram WebApp</p>
-<p class="p1"><span class="Apple-converted-space">        </span>const tg = window.Telegram.WebApp;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>tg.expand(); // Разворачиваем окно на максимум</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>tg.MainButton.textColor = "#FFFFFF";</p>
-<p class="p1"><span class="Apple-converted-space">        </span>tg.MainButton.color = "#0088cc"; // Цвет стиля TON</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>let selectedItem = null;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>// Переключение между тремя разделами</p>
-<p class="p1"><span class="Apple-converted-space">        </span>function switchTab(tabName) {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>document.querySelectorAll('.content-section').forEach(s =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">                </span>s.style.display = 'none';</p>
-<p class="p1"><span class="Apple-converted-space">                </span>s.classList.remove('active-grid', 'active-block');</p>
-<p class="p1"><span class="Apple-converted-space">            </span>});</p>
-<p class="p1"><span class="Apple-converted-space">            </span>document.querySelectorAll('.tab-btn').forEach(b =&gt; b.classList.remove('active'));</p>
-<p class="p2"><span class="Apple-converted-space">            </span></p>
-<p class="p1"><span class="Apple-converted-space">            </span>tg.MainButton.hide();</p>
-<p class="p1"><span class="Apple-converted-space">            </span>selectedItem = null;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>document.querySelectorAll('.nft-card').forEach(c =&gt; c.classList.remove('selected'));</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">            </span>const btn = event.currentTarget;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>btn.classList.add('active');</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">            </span>if (tabName === 'market') {</p>
-<p class="p1"><span class="Apple-converted-space">                </span>const sect = document.getElementById('market-section');</p>
-<p class="p1"><span class="Apple-converted-space">                </span>sect.style.display = 'grid';</p>
-<p class="p1"><span class="Apple-converted-space">                </span>sect.classList.add('active-grid');</p>
-<p class="p1"><span class="Apple-converted-space">            </span>} else if (tabName === 'gifts') {</p>
-<p class="p1"><span class="Apple-converted-space">                </span>const sect = document.getElementById('gifts-section');</p>
-<p class="p1"><span class="Apple-converted-space">                </span>sect.style.display = 'grid';</p>
-<p class="p1"><span class="Apple-converted-space">                </span>sect.classList.add('active-grid');</p>
-<p class="p1"><span class="Apple-converted-space">            </span>} else if (tabName === 'sell') {</p>
-<p class="p1"><span class="Apple-converted-space">                </span>const sect = document.getElementById('sell-section');</p>
-<p class="p1"><span class="Apple-converted-space">                </span>sect.style.display = 'flex';</p>
-<p class="p1"><span class="Apple-converted-space">                </span>sect.classList.add('active-block');</p>
-<p class="p1"><span class="Apple-converted-space">                </span>validateSellForm();</p>
-<p class="p1"><span class="Apple-converted-space">            </span>}</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>// Логика клика по товару в Маркетплейсе</p>
-<p class="p1"><span class="Apple-converted-space">        </span>function selectMarketItem(name, price, cardId) {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>selectedItem = { action: "buy_nft", name: name, price: price };</p>
-<p class="p1"><span class="Apple-converted-space">            </span>document.querySelectorAll('.nft-card').forEach(c =&gt; c.classList.remove('selected'));</p>
-<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById(cardId).classList.add('selected');</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">            </span>tg.MainButton.text = `Купить ${name} за ${price}`;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>tg.MainButton.show();</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>// Логика клика в разделе Мои Подарки</p>
-<p class="p1"><span class="Apple-converted-space">        </span>function actionGift(name, cardId) {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>selectedItem = { action: "gift_interact", name: name, target_bot: "@GiftsToCosmoly" };</p>
-<p class="p1"><span class="Apple-converted-space">            </span>document.querySelectorAll('.nft-card').forEach(c =&gt; c.classList.remove('selected'));</p>
-<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById(cardId).classList.add('selected');</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">            </span>tg.MainButton.text = `Отправить запрос в @GiftsToCosmoly`;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>tg.MainButton.show();</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>// Валидация полей ввода при ручной продаже лота</p>
-<p class="p1"><span class="Apple-converted-space">        </span>function validateSellForm() {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const name = document.getElementById('sell-name').value.trim();</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const price = document.getElementById('sell-price').value.trim();</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">            </span>if (name.length &gt; 2 &amp;&amp; price &gt; 0) {</p>
-<p class="p1"><span class="Apple-converted-space">                </span>selectedItem = { action: "sell_nft", name: name, price: price + " TON" };</p>
-<p class="p1"><span class="Apple-converted-space">                </span>tg.MainButton.text = `Выставить ${name} на продажу`;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>tg.MainButton.show();</p>
-<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
-<p class="p1"><span class="Apple-converted-space">                </span>// Прячем кнопку только если мы находимся на вкладке формы</p>
-<p class="p1"><span class="Apple-converted-space">                </span>if (document.getElementById('sell-section').style.display === 'flex') {</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>tg.MainButton.hide();</p>
-<p class="p1"><span class="Apple-converted-space">                </span>}</p>
-<p class="p1"><span class="Apple-converted-space">            </span>}</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>// Клик по большой нижней кнопке Telegram</p>
-<p class="p1"><span class="Apple-converted-space">        </span>tg.onEvent('mainButtonClicked', function() {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>if (selectedItem) {</p>
-<p class="p1"><span class="Apple-converted-space">                </span>// Передаем структурированный JSON-объект в Python-бот</p>
-<p class="p1"><span class="Apple-converted-space">                </span>tg.sendData(JSON.stringify(selectedItem));</p>
-<p class="p1"><span class="Apple-converted-space">                </span>tg.close();</p>
-<p class="p1"><span class="Apple-converted-space">            </span>}</p>
-<p class="p1"><span class="Apple-converted-space">        </span>});</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
-<p class="p1">&lt;/body&gt;</p>
-<p class="p1">&lt;/html&gt;</p>
+
+    <div class="header">
+        <h1>Cosmoly NFT Hub</h1>
+    </div>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('market')">Маркетплейс</button>
+        <button class="tab-btn" onclick="switchTab('gifts')">Мои подарки</button>
+        <button class="tab-btn" onclick="switchTab('sell')">Продать NFT</button>
+    </div>
+
+    <div id="market-section" class="content-section active-grid">
+        <div class="nft-card" id="market1">
+            <div class="nft-image-placeholder">🌌</div>
+            <div class="nft-title">Cosmos Orbit #67</div>
+            <div class="nft-footer">
+                <span class="price-value">15 TON</span>
+                <button class="select-btn" onclick="selectMarketItem('Cosmos Orbit #67', '15 TON', 'market1')">Выбрать</button>
+            </div>
+        </div>
+
+        <div class="nft-card" id="market2">
+            <div class="nft-image-placeholder">💎</div>
+            <div class="nft-title">Cyber Diamond</div>
+            <div class="nft-footer">
+                <span class="price-value">45 TON</span>
+                <button class="select-btn" onclick="selectMarketItem('Cyber Diamond', '45 TON', 'market2')">Выбрать</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="gifts-section" class="content-section">
+        <div class="nft-card" id="gift1">
+            <div class="nft-image-placeholder">🎁</div>
+            <div class="nft-title">Загруженный NFT #67</div>
+            <div class="nft-footer">
+                <span style="font-size: 11px; color: #00ffcc; font-weight: 600;">@GiftsToCosmoly</span>
+                <button class="select-btn" onclick="actionGift('Загруженный NFT #67', 'gift1')">Запрос</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="sell-section" class="content-section active-block" style="display: none;">
+        <div class="form-group">
+            <label>Название твоего NFT:</label>
+            <input type="text" id="sell-name" placeholder="Например: Cosmos Rocket #12" oninput="validateSellForm()">
+        </div>
+        <div class="form-group">
+            <label>Цена продажи (в TON):</label>
+            <input type="number" id="sell-price" placeholder="Например: 20" oninput="validateSellForm()">
+        </div>
+    </div>
+
+    <script>
+        // Инициализация Telegram WebApp
+        const tg = window.Telegram.WebApp;
+        tg.expand(); // Разворачиваем окно на максимум
+
+        tg.MainButton.textColor = "#FFFFFF";
+        tg.MainButton.color = "#0088cc"; // Цвет стиля TON
+
+        let selectedItem = null;
+
+        // Переключение между тремя разделами
+        function switchTab(tabName) {
+            document.querySelectorAll('.content-section').forEach(s => {
+                s.style.display = 'none';
+                s.classList.remove('active-grid', 'active-block');
+            });
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            
+            tg.MainButton.hide();
+            selectedItem = null;
+            document.querySelectorAll('.nft-card').forEach(c => c.classList.remove('selected'));
+
+            const btn = event.currentTarget;
+            btn.classList.add('active');
+
+            if (tabName === 'market') {
+                const sect = document.getElementById('market-section');
+                sect.style.display = 'grid';
+                sect.classList.add('active-grid');
+            } else if (tabName === 'gifts') {
+                const sect = document.getElementById('gifts-section');
+                sect.style.display = 'grid';
+                sect.classList.add('active-grid');
+            } else if (tabName === 'sell') {
+                const sect = document.getElementById('sell-section');
+                sect.style.display = 'flex';
+                sect.classList.add('active-block');
+                validateSellForm();
+            }
+        }
+
+        // Логика клика по товару в Маркетплейсе
+        function selectMarketItem(name, price, cardId) {
+            selectedItem = { action: "buy_nft", name: name, price: price };
+            document.querySelectorAll('.nft-card').forEach(c => c.classList.remove('selected'));
+            document.getElementById(cardId).classList.add('selected');
+
+            tg.MainButton.text = `Купить ${name} за ${price}`;
+            tg.MainButton.show();
+        }
+
+        // Логика клика в разделе Мои Подарки
+        function actionGift(name, cardId) {
+            selectedItem = { action: "gift_interact", name: name, target_bot: "@GiftsToCosmoly" };
+            document.querySelectorAll('.nft-card').forEach(c => c.classList.remove('selected'));
+            document.getElementById(cardId).classList.add('selected');
+
+            tg.MainButton.text = `Отправить запрос в @GiftsToCosmoly`;
+            tg.MainButton.show();
+        }
+
+        // Валидация полей ввода при ручной продаже лота
+        function validateSellForm() {
+            const name = document.getElementById('sell-name').value.trim();
+            const price = document.getElementById('sell-price').value.trim();
+
+            if (name.length > 2 && price > 0) {
+                selectedItem = { action: "sell_nft", name: name, price: price + " TON" };
+                tg.MainButton.text = `Выставить ${name} на продажу`;
+                tg.MainButton.show();
+            } else {
+                // Прячем кнопку только если мы находимся на вкладке формы
+                if (document.getElementById('sell-section').style.display === 'flex') {
+                    tg.MainButton.hide();
+                }
+            }
+        }
+
+        // Клик по большой нижней кнопке Telegram
+        tg.onEvent('mainButtonClicked', function() {
+            if (selectedItem) {
+                // Передаем структурированный JSON-объект в Python-бот
+                tg.sendData(JSON.stringify(selectedItem));
+                tg.close();
+            }
+        });
+    </script>
 </body>
 </html>
